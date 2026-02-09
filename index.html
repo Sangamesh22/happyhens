@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="HappyHens Farm - Trace your eggs from farm to table. Scan QR code for complete traceability, nutrition facts, and freshness verification.">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>HappyHens Farm | Egg Traceability</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- ========== HERO SECTION ========== -->
+    <header class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="logo-container">
+          <img src="logo.jpg" alt="HappyHens Farm" class="logo"
+            onerror="this.style.display='none'; document.querySelector('.logo-fallback').style.display='flex';">
+          <div class="logo-fallback" style="display: none;">
+            <div class="logo-icon-wrap">
+              <i data-lucide="egg" class="icon-logo"></i>
+            </div>
+            <span class="logo-text">HappyHens Farm</span>
+          </div>
+        </div>
+        <h1 class="hero-title">Your Egg's Journey</h1>
+        <p class="hero-subtitle">From our farm to your table — every step verified</p>
+      </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+
+      <!-- Product Snapshot Card -->
+      <section class="card product-card fade-in">
+        <div class="product-display">
+          <div class="product-image-container">
+            <img src="eggs-product.jpg" alt="HappyHens Free Range Eggs" class="product-photo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-image-fallback" style="display: none;">
+              <i data-lucide="egg" class="icon-product"></i>
+            </div>
+          </div>
+          <div class="product-details">
+            <h2 class="product-name" id="product-name">Premium Free-Range Eggs</h2>
+            <p class="product-type" id="product-type">Table Eggs - Grade A • Large (53-63g each) • 6 Pack</p>
+          </div>
+        </div>
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="meta-label">Batch ID</span>
+            <span class="meta-value" id="batch-id">HH-2026-0205-001</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Packed On</span>
+            <span class="meta-value" id="packing-date">Feb 03, 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Best Before</span>
+            <span class="meta-value" id="best-before">Feb 28, 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Freshness Indicator -->
+      <section class="card freshness-card fade-in">
+        <div class="card-header">
+          <h3 class="card-title"><i data-lucide="leaf" class="icon-title"></i> Freshness Status</h3>
+        </div>
+        <div class="freshness-content">
+          <div class="freshness-meter">
+            <div class="freshness-bar" id="freshness-bar"></div>
+          </div>
+          <div class="freshness-info">
+            <span class="freshness-days" id="freshness-days">2 days</span>
+            <span class="freshness-label">since packing</span>
+          </div>
+          <div class="freshness-badge" id="freshness-badge">
+            <i data-lucide="sparkles" class="icon-sm"></i>
+            <span class="badge-text">Farm Fresh</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verification Badge -->
+      <section class="card verification-card fade-in" id="verification-card">
+        <div class="verification-icon">
+          <i data-lucide="shield-check" class="icon-shield"></i>
+        </div>
+        <div class="verification-content">
+          <h3 class="verification-title" id="verification-title">Blockchain Verified</h3>
+          <p class="verification-subtitle">Tamper-proof traceability powered by TransGenie</p>
+          <div class="hash-display" id="hash-display">
+            <span class="hash-label">TX Hash:</span>
+            <span class="hash-value" id="tx-hash">0x7f3a8b2c...9f0a</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Farm Origin Card -->
+      <section class="card farm-card fade-in">
+        <div class="card-header">
+          <h3 class="card-title"><i data-lucide="home" class="icon-title"></i> Farm Origin</h3>
+          <span class="badge badge-success"><i data-lucide="check-circle" class="icon-xs"></i> Verified Source</span>
+        </div>
+        <div class="farm-content">
+          <div class="farm-main">
+            <h4 class="farm-name" id="farm-name">HappyHens Farm - Unit 3</h4>
+            <p class="farm-location" id="farm-location"><i data-lucide="map-pin" class="icon-xs"></i> Namakkal, Tamil
+              Nadu, India</p>
+          </div>
+          <div class="farm-details">
+            <div class="detail-item">
+              <div class="detail-icon-wrap">
+                <i data-lucide="bird" class="icon-detail"></i>
+              </div>
+              <div class="detail-text">
+                <span class="detail-label">Breed</span>
+                <span class="detail-value" id="breed">BV-380 Plus</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-icon-wrap">
+                <i data-lucide="wheat" class="icon-detail"></i>
+              </div>
+              <div class="detail-text">
+                <span class="detail-label">Feed Type</span>
+                <span class="detail-value" id="feed-type">Organic Corn & Soy Mix</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-icon-wrap">
+                <i data-lucide="warehouse" class="icon-detail"></i>
+              </div>
+              <div class="detail-text">
+                <span class="detail-label">Shed / Flock</span>
+                <span class="detail-value" id="flock-id">SHED-12 / FL-2024-089</span>
+              </div>
+            </div>
+          </div>
+          <!-- Certifications -->
+          <div class="certifications" id="certifications">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications & Compliance Section -->
+      <section class="card certificates-card fade-in">
+        <div class="card-header">
+          <h3 class="card-title"><i data-lucide="award" class="icon-title"></i> Certifications & Compliance</h3>
+          <span class="badge badge-success"><i data-lucide="shield-check" class="icon-xs"></i> Verified</span>
+        </div>
+        <div class="certificates-grid">
+          <div class="certificate-badge" onclick="openCertificateModal('fssai')">
+            <div class="certificate-icon">
+              <i data-lucide="shield-check" class="icon-cert-large"></i>
+            </div>
+            <div class="certificate-info">
+              <h4 class="certificate-name">FSSAI Certified</h4>
+              <p class="certificate-desc">Food Safety Standards</p>
+            </div>
+            <i data-lucide="external-link" class="icon-xs certificate-link-icon"></i>
+          </div>
+
+          <div class="certificate-badge" onclick="openCertificateModal('freerange')">
+            <div class="certificate-icon">
+              <i data-lucide="leaf" class="icon-cert-large"></i>
+            </div>
+            <div class="certificate-info">
+              <h4 class="certificate-name">Free-Range Certified</h4>
+              <p class="certificate-desc">Animal Welfare Standards</p>
+            </div>
+            <i data-lucide="external-link" class="icon-xs certificate-link-icon"></i>
+          </div>
+
+          <div class="certificate-badge" onclick="openCertificateModal('organic')">
+            <div class="certificate-icon">
+              <i data-lucide="wheat" class="icon-cert-large"></i>
+            </div>
+            <div class="certificate-info">
+              <h4 class="certificate-name">Organic Feed</h4>
+              <p class="certificate-desc">Certified Organic Standards</p>
+            </div>
+            <i data-lucide="external-link" class="icon-xs certificate-link-icon"></i>
+          </div>
+
+          <div class="certificate-badge" onclick="openCertificateModal('iso')">
+            <div class="certificate-icon">
+              <i data-lucide="award" class="icon-cert-large"></i>
+            </div>
+            <div class="certificate-info">
+              <h4 class="certificate-name">ISO 22000</h4>
+              <p class="certificate-desc">Food Safety Management</p>
+            </div>
+            <i data-lucide="external-link" class="icon-xs certificate-link-icon"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nutrition Facts -->
+      <section class="card nutrition-card fade-in">
+        <div class="card-header collapsible" onclick="toggleSection('nutrition-content')">
+          <h3 class="card-title"><i data-lucide="bar-chart-3" class="icon-title"></i> Nutrition Facts</h3>
+          <span class="toggle-icon" id="nutrition-toggle"><i data-lucide="chevron-down" class="icon-sm"></i></span>
+        </div>
+        <div class="nutrition-content" id="nutrition-content">
+          <div class="nutrition-header">
+            <span class="serving-size" id="serving-size">Serving Size: 1 Large Egg (55g)</span>
+            <span class="calories"><strong id="calories">72</strong> calories</span>
+          </div>
+          <div class="nutrition-divider thick"></div>
+          <div class="nutrition-table" id="nutrition-table">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="nutrition-divider"></div>
+          <div class="vitamins-minerals" id="vitamins-minerals">
+            <!-- Rendered by JS -->
+          </div>
+          <p class="nutrition-disclaimer">*Percent Daily Values based on a 2,000 calorie diet.</p>
+        </div>
+      </section>
+
+      <!-- Traceability Timeline -->
+      <section class="card timeline-card fade-in">
+        <div class="card-header">
+          <h3 class="card-title"><i data-lucide="git-branch" class="icon-title"></i> Complete Journey</h3>
+          <span class="badge badge-primary">8 Checkpoints</span>
+        </div>
+        <div class="timeline" id="traceability-timeline">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Quality Checks -->
+      <section class="card quality-card fade-in">
+        <div class="card-header collapsible" onclick="toggleSection('quality-content')">
+          <h3 class="card-title"><i data-lucide="clipboard-check" class="icon-title"></i> Quality & Safety</h3>
+          <span class="toggle-icon" id="quality-toggle"><i data-lucide="chevron-down" class="icon-sm"></i></span>
+        </div>
+        <div class="quality-content" id="quality-content">
+          <div class="quality-grid" id="quality-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Sustainability -->
+      <section class="card sustainability-card fade-in">
+        <div class="card-header collapsible" onclick="toggleSection('sustainability-content')">
+          <h3 class="card-title"><i data-lucide="globe" class="icon-title"></i> Sustainability & Welfare</h3>
+          <span class="toggle-icon" id="sustainability-toggle"><i data-lucide="chevron-down" class="icon-sm"></i></span>
+        </div>
+        <div class="sustainability-content" id="sustainability-content">
+          <div class="sustainability-grid" id="sustainability-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <i data-lucide="egg" class="icon-footer"></i>
+        <span class="footer-name">HappyHens Farm</span>
+      </div>
+      <p class="footer-tagline">Bringing farm-fresh goodness to your table</p>
+      <div class="footer-links">
+        <a href="#" class="footer-link"><i data-lucide="globe" class="icon-xs"></i> Website</a>
+        <a href="#" class="footer-link"><i data-lucide="instagram" class="icon-xs"></i> Instagram</a>
+        <a href="#" class="footer-link"><i data-lucide="mail" class="icon-xs"></i> Contact</a>
+      </div>
+      <div class="footer-powered">
+        <span>Powered by</span>
+        <strong>TransGenie</strong>
+        <span>Blockchain Traceability</span>
+      </div>
+      <p class="footer-copyright">© 2026 HappyHens Farm. All rights reserved.</p>
+    </footer>
+
+    <!-- Certificate Modal -->
+    <div class="certificate-modal" id="certificateModal" onclick="closeCertificateModal()">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeCertificateModal()">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalTitle">Certificate</h3>
+        </div>
+        <div class="modal-body">
+          <img id="certificateImage" src="" alt="Certificate" class="certificate-image">
+          <div class="certificate-placeholder" id="certificatePlaceholder">
+            <i data-lucide="file-text" class="icon-placeholder"></i>
+            <p>Certificate image will be displayed here</p>
+            <p class="placeholder-note">Add certificate images to the project folder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
